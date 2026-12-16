@@ -1,1 +1,98 @@
-
+ 
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SprzedajPro – twórz atrakcyjne ogłoszenia sprzedażowe w kilka sekund.">
+<meta name="theme-color" content="#6750d8">
+<title>SprzedajPro – generator ogłoszeń</title>
+<style>
+:root{--ink:#201d32;--muted:#77738b;--brand:#6750d8;--brand2:#8b72f0;--bg:#f6f5fb;--line:#e9e6f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#5540c5,#9278f2);color:white;padding:22px 18px 54px}
+.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:850;font-size:23px;letter-spacing:-.7px}.logo span{color:#e8e1ff}
+.pill{border:1px solid #ffffff66;border-radius:99px;padding:6px 11px;font-size:12px}
+.hero{max-width:980px;margin:32px auto 0;padding:0 4px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:0 0 12px}.hero p{margin:0;color:#eeeaff;max-width:600px}
+main{max-width:980px;margin:-28px auto 50px;padding:0 16px}.layout{display:grid;grid-template-columns:1fr .9fr;gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #30205d0c}
+h2{font-size:19px;margin:0 0 16px}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #dedbe9;border-radius:11px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #6750d81a}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:12px;padding:13px 16px;font:700 15px inherit;cursor:pointer}
+.primary{width:100%;background:var(--brand);color:#fff;margin-top:8px}.primary:hover{background:#5540c5}
+.secondary{background:#f0edff;color:#4f3ab7}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.result{white-space:pre-wrap;background:#f8f7fc;border:1px solid var(--line);border-radius:13px;padding:15px;min-height:170px;font-size:14px}
+.empty{color:var(--muted);font-size:14px}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px}
+.notice{background:#fff8e8;border:1px solid #f4e3b8;color:#75551b;padding:11px 13px;border-radius:11px;font-size:12px;margin-top:14px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{margin-top:24px}.card{padding:18px}header{padding-bottom:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav"><div class="logo">Sprzedaj<span>Pro</span></div><div class="pill">Wersja startowa · bezpłatna</div></div>
+  <section class="hero"><h1>Sprzedawaj szybciej.<br>Opisuj mądrzej.</h1><p>Uzupełnij kilka informacji, a SprzedajPro przygotuje czytelny tekst ogłoszenia, który możesz skopiować i opublikować.</p></section>
+</header>
+<main>
+<div class="layout">
+<section class="card">
+<h2>✍️ Stwórz ogłoszenie</h2>
+<form id="listingForm">
+  <div class="field"><label for="name">Co sprzedajesz?</label><input id="name" required maxlength="90" placeholder="Np. iPhone 13 128 GB"></div>
+  <div class="field"><label for="category">Kategoria</label><select id="category"><option>Elektronika</option><option>Moda i ubrania</option><option>Dom i ogród</option><option>Sport</option><option>Motoryzacja</option><option>Dzieci</option><option>Inne</option></select></div>
+  <div class="field"><label for="condition">Stan przedmiotu</label><select id="condition"><option>Nowy</option><option>Jak nowy</option><option>Używany – dobry stan</option><option>Używany – widoczne ślady</option><option>Do naprawy</option></select></div>
+  <div class="field"><label for="price">Cena (zł)</label><input id="price" type="number" min="0" step="0.01" placeholder="Np. 1200"></div>
+  <div class="field"><label for="details">Dodatkowe informacje</label><textarea id="details" maxlength="700" placeholder="Kolor, rozmiar, wyposażenie, wady, odbiór..."></textarea></div>
+  <div class="field"><label for="tone">Styl tekstu</label><select id="tone"><option value="professional">Profesjonalny</option><option value="short">Krótki i konkretny</option><option value="friendly">Przyjazny i zachęcający</option></select></div>
+  <button class="primary" type="submit">✨ Wygeneruj ogłoszenie</button>
+</form>
+<p class="hint">Wskazówka: wpisuj tylko prawdziwe informacje o przedmiocie.</p>
+</section>
+<section class="card">
+<h2>📄 Twoje ogłoszenie</h2>
+<div id="output" class="result empty" aria-live="polite">Tutaj pojawi się gotowy tytuł i opis. Następnie skopiujesz go jednym przyciskiem.</div>
+<div class="actions"><button id="copy" class="secondary" type="button" disabled>Skopiuj tekst</button><button id="clear" class="secondary" type="button">Wyczyść</button></div>
+<div class="notice">To wersja demonstracyjna oparta na szablonach. Nie korzysta jeszcze z zewnętrznej sztucznej inteligencji i nie wycenia automatycznie produktów.</div>
+</section>
+</div>
+</main>
+<footer>© <span id="year"></span> SprzedajPro · Prosty generator ogłoszeń</footer>
+<script>
+const $=id=>document.getElementById(id);
+let generated='';
+$('year').textContent=new Date().getFullYear();
+$('listingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(), category=$('category').value, condition=$('condition').value;
+ const price=$('price').value.trim(), details=$('details').value.trim(), tone=$('tone').value;
+ if(!name){$('name').focus();return}
+ const opening=tone==='short'?'Na sprzedaż: '+name+'.':tone==='friendly'?'Mam do zaoferowania '+name+' – być może właśnie tego szukasz!':'Oferuję na sprzedaż '+name+'.';
+ const lines=[];
+ lines.push('TYTUŁ: '+name+' – '+condition);
+ lines.push('');
+ lines.push(opening);
+ lines.push('');
+ lines.push('Kategoria: '+category+'.');
+ lines.push('Stan: '+condition+'.');
+ if(price) lines.push('Cena: '+price+' zł.');
+ if(details){lines.push('');lines.push('Dodatkowe informacje: '+details);}
+ lines.push('');
+ lines.push(tone==='short'?'Napisz, jeśli masz pytania.':'Zapraszam do kontaktu i zadawania pytań. Chętnie udzielę dodatkowych informacji.');
+ generated=lines.join('\n');
+ $('output').textContent=generated;
+ $('output').classList.remove('empty');
+ $('copy').disabled=false;
+});
+$('copy').addEventListener('click',async()=>{
+ if(!generated)return;
+ try{await navigator.clipboard.writeText(generated);$('copy').textContent='Skopiowano ✓';}
+ catch(err){const area=document.createElement('textarea');area.value=generated;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();$('copy').textContent='Skopiowano ✓';}
+ setTimeout(()=>$('copy').textContent='Skopiuj tekst',1600);
+});
+$('clear').addEventListener('click',()=>{
+ $('listingForm').reset();generated='';$('output').textContent='Tutaj pojawi się gotowy tytuł i opis. Następnie skopiujesz go jednym przyciskiem.';$('output').classList.add('empty');$('copy').disabled=true;$('copy').textContent='Skopiuj tekst';
+});
+</script>
+</body>
+</html>
